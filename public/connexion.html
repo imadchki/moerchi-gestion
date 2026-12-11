@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>MOERCHI · Connexion</title>
+  <link rel="stylesheet" href="connexion.css">
+</head>
+<body>
+  <div class="boite">
+    <h1>MOERCHI <span>Gestion</span></h1>
+    <a id="bouton-google" class="google" href="/auth/google" hidden>Se connecter avec Google</a>
+    <form id="form-connexion" hidden>
+      <label>Mot de passe
+        <input type="password" name="motDePasse" autocomplete="current-password">
+      </label>
+      <button type="submit">Se connecter</button>
+    </form>
+    <p id="erreur" role="alert"></p>
+  </div>
+  <script>
+    (async () => {
+      const options = await fetch('/api/connexion/options').then((r) => r.json()).catch(() => ({}));
+      if (options.google) document.getElementById('bouton-google').hidden = false;
+      if (options.motDePasse) document.getElementById('form-connexion').hidden = false;
+      const params = new URLSearchParams(location.search);
+      if (params.get('erreur')) document.getElementById('erreur').textContent = params.get('erreur');
+    })();
+    document.getElementById('form-connexion').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const erreur = document.getElementById('erreur');
+      erreur.textContent = '';
+      const motDePasse = new FormData(e.target).get('motDePasse');
+      const r = await fetch('/api/connexion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ motDePasse }) });
+      if (r.ok) return location.replace('/');
+      const data = await r.json().catch(() => ({}));
+      erreur.textContent = data.erreur || 'Connexion impossible.';
+    });
+  </script>
+</body>
+</html>

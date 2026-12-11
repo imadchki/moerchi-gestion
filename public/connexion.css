@@ -1,0 +1,11 @@
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f7fa; font-family: system-ui, Segoe UI, Arial, sans-serif; color: #1f2933; }
+.boite { background: #fff; border: 1px solid #d9dee5; border-radius: 12px; padding: 28px; width: min(360px, 92vw); }
+h1 { font-size: 18px; letter-spacing: .08em; color: #1d3557; margin: 0 0 18px; }
+h1 span { font-weight: 400; opacity: .7; }
+label { display: block; font-size: 13px; color: #6b7280; }
+input { display: block; width: 100%; margin: 6px 0 14px; padding: 9px 10px; border: 1px solid #d9dee5; border-radius: 8px; font: inherit; }
+.google { display: block; text-align: center; padding: 10px; border: 1px solid #d9dee5; border-radius: 8px; color: #1f2933; text-decoration: none; background: #fff; margin-bottom: 12px; }
+.google:hover { border-color: #9aa5b1; }
+form[hidden], a[hidden] { display: none; }
+button { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #1d3557; color: #fff; font: inherit; cursor: pointer; }
+#erreur { color: #b42318; min-height: 1.2em; font-size: 13px; }

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: moerchi-gestion
+    runtime: node
+    plan: starter            # le disque persistant exige un plan payant
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /connexion.html
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: MOERCHI_HTTPS
+        value: "1"
+      - key: MOERCHI_DATA_DIR
+        value: /var/data
+      - key: MOERCHI_MOT_DE_PASSE
+        sync: false          # à saisir dans le tableau de bord Render, jamais dans le dépôt
+    disk:
+      name: moerchi-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOERCHI · Gestion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">MOERCHI <span>Gestion</span></div>
+    <nav id="nav">
+      <a href="#/tableau-de-bord" data-nav="tableau-de-bord">Tableau de bord</a>
+      <a href="#/chantiers" data-nav="chantiers">Chantiers</a>
+      <a href="#/clients" data-nav="clients">Clients</a>
+      <a href="#/devis" data-nav="devis">Devis</a>
+      <a href="#/factures" data-nav="factures">Factures</a>
+    </nav>
+    <div class="bandeau-exemple">Données d'exemple fictives</div>
+  </header>
+
+  <main id="vue" class="contenu"><p class="chargement">Chargement…</p></main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-boite" role="dialog" aria-modal="true" aria-labelledby="modal-titre">
+      <div class="modal-entete">
+        <h2 id="modal-titre"></h2>
+        <button type="button" class="btn-icone" data-action="fermer-modal" aria-label="Fermer">×</button>
+      </div>
+      <div id="modal-corps"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

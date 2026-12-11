@@ -1,0 +1,15 @@
+{
+  "name": "moerchi-gestion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gestion interne MOERCHI : clients, chantiers, devis, factures et encaissements (version 1, locale).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/logic.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
